@@ -1,0 +1,6 @@
+{
+  "name": "PrintReady Master Starter",
+  "description": "Reusable offline-ready 100% vector printable tool template for printreadytool.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
