@@ -83,6 +83,7 @@ interface YardSaleFormState extends Record<string, unknown> {
   highlightNote: string;
   arrowDirection: ArrowDirection;
   pricesInput: string;
+  itemsInput: string;
   tagDensity: TagDensity;
 }
 
@@ -97,6 +98,7 @@ const DEFAULT_FORM_STATE: YardSaleFormState = {
   highlightNote: 'Furniture, Tools, Kids & More · Cash / Venmo',
   arrowDirection: 'right',
   pricesInput: '$1, $2, $5, $10, $20, Blank',
+  itemsInput: '',
   tagDensity: '12-up',
 };
 
@@ -146,6 +148,10 @@ function sanitizeFormState(
     typeof raw.pricesInput === 'string'
       ? raw.pricesInput.slice(0, 160)
       : defaults.pricesInput;
+  const itemsInput =
+    typeof raw.itemsInput === 'string'
+      ? raw.itemsInput.slice(0, 220)
+      : defaults.itemsInput;
   const tagDensity: TagDensity =
     typeof raw.tagDensity === 'string' &&
     VALID_DENSITIES.has(raw.tagDensity as TagDensity)
@@ -163,6 +169,7 @@ function sanitizeFormState(
     highlightNote,
     arrowDirection,
     pricesInput,
+    itemsInput,
     tagDensity,
   };
 }
@@ -209,6 +216,7 @@ export default function App() {
     highlightNote,
     arrowDirection,
     pricesInput,
+    itemsInput,
     tagDensity,
   } = formState;
 
@@ -755,6 +763,55 @@ export default function App() {
               </div>
             </div>
 
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="tag-items" className="text-xs font-medium text-slate-700">
+                  Item Labels{' '}
+                  <span className="font-normal text-slate-400">(optional)</span>
+                </label>
+                <span className="text-[11px] text-slate-400 font-mono font-tabular">
+                  {itemsInput.length}/220
+                </span>
+              </div>
+
+              <textarea
+                id="tag-items"
+                rows={2}
+                value={itemsInput}
+                maxLength={220}
+                onChange={(e) => updateFormField('itemsInput', e.target.value)}
+                placeholder="Books, Coffee Mug, Table Lamp, Kids Bike, Jacket, Blank"
+                className="w-full px-3 py-2 text-base lg:text-sm text-slate-900 bg-slate-50/70 border border-slate-300 rounded-xl placeholder:text-slate-400 hover:border-slate-400 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none transition-colors resize-none"
+              />
+
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-slate-500">
+                <span>Leave blank to handwrite on printed line.</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateFormField(
+                        'itemsInput',
+                        'Books, Kitchen, Lamp, Toys, Tools, Blank'
+                      )
+                    }
+                    className="font-medium text-slate-600 hover:text-slate-900 underline-offset-2 hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900 rounded"
+                  >
+                    Sample
+                  </button>
+                  {itemsInput.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => updateFormField('itemsInput', '')}
+                      className="font-medium text-slate-600 hover:text-slate-900 underline-offset-2 hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900 rounded"
+                    >
+                      Clear
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+
             <div className="space-y-1.5">
               <span className="block text-xs font-medium text-slate-700">
                 Sheet Density
@@ -941,6 +998,7 @@ export default function App() {
           highlightNote={highlightNote}
           arrowDirection={arrowDirection}
           pricesInput={pricesInput}
+          itemsInput={itemsInput}
           tagDensity={tagDensity}
           paper={paper}
           themeId={themeId}

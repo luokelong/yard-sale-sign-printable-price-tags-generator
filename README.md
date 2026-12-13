@@ -6,7 +6,7 @@ Create bold, 50-foot-readable directional yard sale signs and evenly tiled cut-o
 
 - **Three Flexible Print Modes & Dual Orientation** — Generate a standalone **Poster** (1 page), a **Price Tags** sheet (1 page), or **Both** (2 coordinated pages exported in a single vector PDF) in either **Portrait** or **Landscape** orientation.
 - **50-Foot Roadside Directional Posters** — Pick a one-click preset (**YARD SALE**, **GARAGE SALE**, or **ESTATE SALE**) or type any custom headline up to 28 characters, add your **Dates & Time**, **Address**, optional **Highlight Note**, and choose a giant solid vector **Big Vector Arrow** pointing **Left**, **Right**, **Up**, or **None**.
-- **Cut-Out Price Tags (`12-up` & `24-up`)** — Enter any comma-separated price list (such as `$1, $2, $5, $10, $20, Blank`) or tap a quick preset (**Standard**, **Budget**, **All Blank**) to tile evenly across a **12-up** (`3 × 4` portrait / `4 × 3` landscape) or **24-up** (`4 × 6` portrait / `6 × 4` landscape) sheet with crisp dashed cut lines, centered hole-punch guides, and a short handwritten item line on every tag.
+- **Cut-Out Price Tags (`12-up` & `24-up`)** — Enter any comma-separated price list (such as `$1, $2, $5, $10, $20, Blank`) plus optional comma-separated **Item Labels** (or leave blank to handwrite on each tag's `ITEM:` line) to tile evenly across a **12-up** (`3 × 4` portrait / `4 × 3` landscape) or **24-up** (`4 × 6` portrait / `6 × 4` landscape) sheet with crisp dashed cut lines and centered hole-punch guides.
 - **100% Vector PDF Output** — Every giant letter, directional arrow, dashed trim guide, and punch circle renders as crisp scalable vector geometry so signs and tags print razor-sharp at any printer DPI.
 - **Instant US Letter & A4 Switching** — Toggle between North American **US Letter** and international **A4** right from the top toolbar, engineered with a 36 pt (0.5 in) print-safe margin on all sides.
 - **Live Preview Zoom & Auto-Saved Drafts** — Inspect every detail at **Fit**, **75%**, **100%**, or **125%** zoom, and rely on automatic local browser draft saving so your sale details stay intact if you refresh or return later.
@@ -35,7 +35,7 @@ Create bold, 50-foot-readable directional yard sale signs and evenly tiled cut-o
 
 1. **Choose Your Print Mode & Orientation** — Under **1. Print Mode & Orientation**, select **Poster** (1 page), **Price Tags** (1 page), or **Both** (2 pages), and choose **Portrait** or **Landscape**. Use **Reset** anytime to restore default sample copy.
 2. **Customize Your Directional Sign** — Select **YARD SALE**, **GARAGE SALE**, or **ESTATE SALE** (or type a custom headline), enter your **Dates & Time**, **Address**, optional **Highlight Note**, and pick the **Big Vector Arrow** direction (**Left**, **Right**, **Up**, or **None**).
-3. **Configure Your Price Tags** — Enter comma-separated prices (include `Blank` for hand-written write-in tags), then pick **12-up** for larger tags or **24-up** for compact high-yield sheets.
+3. **Configure Your Price Tags** — Enter comma-separated **Prices** (include `Blank` for write-in prices), optionally add comma-separated **Item Labels** (or leave blank to handwrite on the printed `ITEM:` line), then pick **12-up** for larger tags or **24-up** for compact high-yield sheets.
 4. **Select a Theme & Paper Size** — Preview **Ink Saver**, **Bright Alert**, **Craft Market**, or **Estate Navy**, choose **US Letter** or **A4**, and click **Download Vector PDF**. Print at **100% / Actual Size** for exact proportions and cut guides.
 
 ## Popular Use Cases

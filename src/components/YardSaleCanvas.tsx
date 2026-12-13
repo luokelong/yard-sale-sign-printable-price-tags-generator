@@ -197,6 +197,13 @@ export function parsePriceTokens(rawPrices: string): string[] {
   return tokens.length > 0 ? tokens : ['Blank'];
 }
 
+export function parseItemTokens(rawItems: string): string[] {
+  if (!rawItems.trim()) {
+    return [];
+  }
+  return rawItems.split(',').map((item) => item.trim());
+}
+
 function isBlankToken(token: string): boolean {
   const normalized = token.trim().toLowerCase();
   return normalized === '' || normalized === 'blank' || normalized === '-';
@@ -329,6 +336,7 @@ export interface YardSaleCanvasProps {
   highlightNote: string;
   arrowDirection: ArrowDirection;
   pricesInput: string;
+  itemsInput: string;
   tagDensity: TagDensity;
   paper: PaperConfig;
   themeId: ThemeId;
@@ -345,6 +353,7 @@ export function YardSaleCanvas({
   highlightNote,
   arrowDirection,
   pricesInput,
+  itemsInput,
   tagDensity,
   paper,
   themeId,
@@ -759,13 +768,18 @@ export function YardSaleCanvas({
         const cellH = gridH / gridRows;
         const footerY = innerY + innerH - 6;
 
+        const parsedItems = parseItemTokens(itemsInput);
+
         const tagSlots = Array.from({ length: totalTags }, (_, slotIdx) => {
           const rawToken = parsedPrices[slotIdx % parsedPrices.length];
+          const rawItem =
+            parsedItems.length > 0 ? parsedItems[slotIdx % parsedItems.length] : '';
           return {
             col: slotIdx % gridCols,
             row: Math.floor(slotIdx / gridCols),
             token: rawToken,
             isBlank: isBlankToken(rawToken),
+            itemLabel: isBlankToken(rawItem) ? '' : rawItem,
           };
         });
 
@@ -818,7 +832,7 @@ export function YardSaleCanvas({
               </text>
 
               {/* Individual Tiled Tag Interiors */}
-              {tagSlots.map(({ col, row, token, isBlank }, idx) => {
+              {tagSlots.map(({ col, row, token, isBlank, itemLabel }, idx) => {
                 const cellX = gridX + col * cellW;
                 const cellY = gridY + row * cellH;
                 const cellCenterX = cellX + cellW / 2;
@@ -846,13 +860,28 @@ export function YardSaleCanvas({
                 const priceAreaTop = hasTagHeader
                   ? frameY + headerBandH + 6
                   : holeCy + holeR + 8;
-                const itemLineY = frameY + frameH - (is24Up ? 12 : 16);
+                const itemLineY = frameY + frameH - (is24Up ? 11 : 15);
                 const priceBaselineY =
                   priceAreaTop + (itemLineY - priceAreaTop) * 0.56 + priceFontSize * 0.22;
 
-                const lineInset = is24Up ? 12 : 18;
+                const lineInset = is24Up ? 10 : 16;
                 const writeLineX1 = frameX + lineInset;
                 const writeLineX2 = frameX + frameW - lineInset;
+                const itemLabelFontSize = is24Up ? 6.5 : 7.5;
+                const itemValueStartX = writeLineX1 + (is24Up ? 21 : 25);
+                const itemValueMaxW = Math.max(24, writeLineX2 - itemValueStartX);
+                const clampedItemText = itemLabel
+                  ? clampText(itemLabel, is24Up ? 16 : 22)
+                  : '';
+                const itemTextFontSize = clampedItemText
+                  ? computeFitFontSize(
+                      clampedItemText,
+                      itemValueMaxW,
+                      is24Up ? 8 : 9.5,
+                      is24Up ? 5.8 : 6.8,
+                      0.56
+                    )
+                  : 0;
 
                 return (
                   <g key={idx}>
@@ -962,27 +991,39 @@ export function YardSaleCanvas({
                       </text>
                     )}
 
-                    {/* Short Handwritten Item / Note Line */}
-                    {!is24Up ? (
+                    {/* Item Label (Machine-Printed Value OR Blank Handwriting Line) */}
+                    <text
+                      x={writeLineX1}
+                      y={itemLineY - 2}
+                      fill={palette.mutedText}
+                      fontFamily={palette.bodyFont}
+                      fontSize={itemLabelFontSize}
+                      fontWeight={600}
+                      dominantBaseline="alphabetic"
+                    >
+                      ITEM:
+                    </text>
+                    {clampedItemText ? (
                       <text
-                        x={writeLineX1}
+                        x={(itemValueStartX + writeLineX2) / 2}
                         y={itemLineY - 2}
-                        fill={palette.mutedText}
+                        fill={palette.detailPrimary}
                         fontFamily={palette.bodyFont}
-                        fontSize={7.5}
+                        fontSize={itemTextFontSize}
                         fontWeight={600}
+                        textAnchor="middle"
                         dominantBaseline="alphabetic"
                       >
-                        ITEM:
+                        {clampedItemText}
                       </text>
                     ) : null}
                     <line
-                      x1={is24Up ? writeLineX1 : writeLineX1 + 26}
+                      x1={itemValueStartX}
                       y1={itemLineY}
                       x2={writeLineX2}
                       y2={itemLineY}
                       stroke={palette.tagLineStroke}
-                      strokeWidth={0.75}
+                      strokeWidth={clampedItemText ? 0.55 : 0.75}
                     />
                   </g>
                 );
